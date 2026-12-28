@@ -12,6 +12,8 @@
   var brand = section.querySelector(".pour__brand");
   var sign = document.getElementById("psSign");
   var stream = document.getElementById("psStreamPath");
+  var streamHi = document.getElementById("psStreamHi");
+  var streamGroup = document.getElementById("psStreamGroup");
   var liquid = document.getElementById("psLiquid");
   var surface = document.getElementById("psSurface");
   var shine = document.getElementById("psShine");
@@ -81,9 +83,14 @@
     /* filet de café : montée puis arrêt */
     var pourT = range(p, 0.02, 0.13) * (1 - range(p, 0.44, 0.53));
     if (stream && streamLen) {
+      var off = (streamLen * (1 - pourT)).toFixed(1);
       stream.setAttribute("stroke-dasharray", streamLen.toFixed(1));
-      stream.setAttribute("stroke-dashoffset", (streamLen * (1 - pourT)).toFixed(1));
-      stream.style.opacity = pourT > 0.02 ? 1 : 0;
+      stream.setAttribute("stroke-dashoffset", off);
+      if (streamHi) {
+        streamHi.setAttribute("stroke-dasharray", streamLen.toFixed(1));
+        streamHi.setAttribute("stroke-dashoffset", off);
+      }
+      if (streamGroup) streamGroup.style.opacity = pourT > 0.02 ? 1 : 0;
     }
 
     /* niveau dans la tasse */
