@@ -10,7 +10,6 @@
   var stage = section.querySelector(".pour__stage");
   var cam = section.querySelector(".pour__cam");
   var brand = section.querySelector(".pour__brand");
-  var hint = section.querySelector(".pour__hint");
   var sign = document.getElementById("psSign");
   var stream = document.getElementById("psStreamPath");
   var liquid = document.getElementById("psLiquid");
@@ -34,8 +33,8 @@
   var range = function (p, a, b) { return smooth(clamp((p - a) / (b - a), 0, 1)); };
 
   /* --- géométrie de la tasse (unités du viewBox) --- */
-  var SURFACE_EMPTY = 856;   /* niveau 0 */
-  var SURFACE_FULL = 768;    /* niveau plein */
+  var SURFACE_EMPTY = 870;
+  var SURFACE_FULL = 768;
   var LIQUID_BOTTOM = 884;
 
   var streamLen = 0;
@@ -43,22 +42,24 @@
     try { streamLen = stream.getTotalLength(); } catch (e) { streamLen = 0; }
   }
 
-  var vw = 0, vh = 0, visibleW = 1, finalS = 0.8;
+  var vh = 720, svgScale = 1, finalS = 0.8, finalFY = 500;
+  var KEYS = [];
   function measure() {
-    vw = stage.clientWidth || window.innerWidth;
+    var vw = stage.clientWidth || window.innerWidth;
     vh = stage.clientHeight || window.innerHeight;
-    var svgScale = Math.max(vw / 1600, vh / 1200);   /* preserveAspectRatio="slice" */
-    visibleW = vw / svgScale;
-    finalS = visibleW / clamp(visibleW + 250, 900, 1450);
+    svgScale = Math.max(vw / 1600, vh / 1200);       /* preserveAspectRatio="slice" */
+    var visibleW = vw / svgScale;                    /* largeur visible à l'échelle 1 */
+    var targetW = clamp(visibleW, 900, 1500);
+    finalS = clamp(Math.min(visibleW / targetW, (vh / svgScale) / 1150), 0.3, 1.4);
+    finalFY = 136 + (0.2 * vh) / (finalS * svgScale);
+    KEYS = [
+      [0.00, 3.40, 815],
+      [0.26, 3.35, 812],
+      [0.60, 1.25, 800],
+      [1.00, finalS, finalFY]
+    ];
   }
 
-  /* caméra : [progression, échelle, y du point visé] */
-  var KEYS = [
-    [0.00, 3.40, 815],
-    [0.26, 3.35, 812],
-    [0.60, 1.25, 800],
-    [1.00, 0.80, 490]
-  ];
   var FOCUS_X = 600;
 
   function cameraAt(p) {
@@ -66,18 +67,15 @@
     while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++;
     var a = KEYS[i], b = KEYS[i + 1];
     var t = smooth(clamp((p - a[0]) / (b[0] - a[0]), 0, 1));
-    var s = mix(a[1], b[1], t);
-    var fy = mix(a[2], b[2], t);
-    if (i === KEYS.length - 2) s = mix(a[1], finalS, t);   /* dernière étape : échelle calculée */
-    return { s: s, fy: fy };
+    return { s: mix(a[1], b[1], t), fy: mix(a[2], b[2], t) };
   }
 
   function render(p) {
-    var camState = cameraAt(p);
-    var s = camState.s;
-    /* translate(tx,ty) scale(s) : le point visé (600, fy) reste au centre (800, 600) */
+    var c = cameraAt(p);
+    var s = c.s;
+    /* translate(tx,ty) scale(s) : le point visé (600, fy) reste au centre du viewBox */
     var tx = 800 - s * FOCUS_X;
-    var ty = 600 - s * camState.fy;
+    var ty = 600 - s * c.fy;
     if (cam) cam.style.transform = "translate(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px) scale(" + s.toFixed(4) + ")";
 
     /* filet de café : montée puis arrêt */
@@ -91,12 +89,13 @@
     /* niveau dans la tasse */
     var level = range(p, 0.05, 0.50);
     var cy = mix(SURFACE_EMPTY, SURFACE_FULL, level);
+    var hasCoffee = level > 0.004;
     if (liquid) {
       liquid.setAttribute("y", cy.toFixed(1));
       liquid.setAttribute("height", Math.max(0, LIQUID_BOTTOM - cy).toFixed(1));
     }
-    if (surface) surface.setAttribute("cy", cy.toFixed(1));
-    if (shine) shine.setAttribute("cy", cy.toFixed(1));
+    if (surface) { surface.setAttribute("cy", cy.toFixed(1)); surface.style.opacity = hasCoffee ? 1 : 0; }
+    if (shine) { shine.setAttribute("cy", cy.toFixed(1)); shine.style.opacity = hasCoffee ? 0.55 : 0; }
 
     /* nom de la marque : apparaît au recul, s'efface quand la devanture arrive */
     var brandIn = range(p, 0.50, 0.66);
@@ -126,21 +125,14 @@
   measure();
 
   if (reduce) {
-    /* état final statique : tasse pleine, devanture au loin */
-    render(1);
+    render(1);                       /* état final statique : tasse pleine, devanture au loin */
     if (brand) brand.style.display = "none";
     return;
   }
 
   render(0);
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () {
-    measure();
-    onScroll();
-  });
-  window.addEventListener("orientationchange", function () {
-    measure();
-    onScroll();
-  });
+  window.addEventListener("resize", function () { measure(); onScroll(); });
+  window.addEventListener("orientationchange", function () { measure(); onScroll(); });
   onScroll();
 })();

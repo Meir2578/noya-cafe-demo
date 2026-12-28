@@ -31,7 +31,7 @@
 .pour__brand {
   position: absolute;
   left: 50%;
-  top: 32%;
+  top: 26%;
   transform: translate(-50%, -50%) scale(var(--brand-scale, 1));
   margin: 0;
   font-family: var(--serif);
@@ -50,7 +50,7 @@
 .pour__veil {
   position: absolute;
   inset: 0;
-  background: radial-gradient(closest-side at 50% 32%, rgba(250, 246, 239, 0.92) 0%, rgba(250, 246, 239, 0.72) 42%, rgba(250, 246, 239, 0) 72%);
+  background: radial-gradient(closest-side at 50% 26%, rgba(250, 246, 239, 0.92) 0%, rgba(250, 246, 239, 0.72) 42%, rgba(250, 246, 239, 0) 72%);
   opacity: var(--brand-opacity, 0);
   pointer-events: none;
 }
@@ -99,7 +99,7 @@
   .pour__brand, .pour__veil {
   position: absolute;
   inset: 0;
-  background: radial-gradient(closest-side at 50% 32%, rgba(250, 246, 239, 0.92) 0%, rgba(250, 246, 239, 0.72) 42%, rgba(250, 246, 239, 0) 72%);
+  background: radial-gradient(closest-side at 50% 26%, rgba(250, 246, 239, 0.92) 0%, rgba(250, 246, 239, 0.72) 42%, rgba(250, 246, 239, 0) 72%);
   opacity: var(--brand-opacity, 0);
   pointer-events: none;
 }
