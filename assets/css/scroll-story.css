@@ -31,12 +31,12 @@
 .pour__brand {
   position: absolute;
   left: 50%;
-  top: 40%;
+  top: 32%;
   transform: translate(-50%, -50%) scale(var(--brand-scale, 1));
   margin: 0;
   font-family: var(--serif);
   font-weight: 600;
-  font-size: clamp(2.6rem, 13vw, 8.5rem);
+  font-size: clamp(2.4rem, 11vw, 7rem);
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -47,6 +47,13 @@
   text-shadow: 0 1px 0 rgba(255, 253, 249, 0.6);
 }
 :root[dir="rtl"] .pour__brand { letter-spacing: 0; }
+.pour__veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side at 50% 32%, rgba(250, 246, 239, 0.92) 0%, rgba(250, 246, 239, 0.72) 42%, rgba(250, 246, 239, 0) 72%);
+  opacity: var(--brand-opacity, 0);
+  pointer-events: none;
+}
 .pour__hint {
   position: absolute;
   left: 50%;
@@ -82,13 +89,20 @@
 
 @media (max-width: 43.75rem) {
   .pour { height: 300vh; }
-  .pour__brand { top: 38%; }
+  .pour__brand { top: 30%; }
 }
 
 /* mouvement réduit : état final statique, aucune animation, pas de hauteur de scroll en trop */
 @media (prefers-reduced-motion: reduce) {
   .pour { height: auto; }
   .pour__stage { position: relative; top: auto; }
-  .pour__brand, .pour__hint { display: none; }
+  .pour__brand, .pour__veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side at 50% 32%, rgba(250, 246, 239, 0.92) 0%, rgba(250, 246, 239, 0.72) 42%, rgba(250, 246, 239, 0) 72%);
+  opacity: var(--brand-opacity, 0);
+  pointer-events: none;
+}
+.pour__hint { display: none; }
   .pour__cam { will-change: auto; }
 }
