@@ -54,9 +54,11 @@
     var targetW = clamp(visibleW, 900, 1500);
     finalS = clamp(Math.min(visibleW / targetW, (vh / svgScale) / 1150), 0.3, 1.4);
     finalFY = 136 + (0.2 * vh) / (finalS * svgScale);
+    /* cadrage d'ouverture : la tasse remplit ~78 % de la largeur, quel que soit l'écran */
+    var openS = clamp((0.78 * vw) / (320 * svgScale), 1.35, 3.0);
     KEYS = [
-      [0.00, 3.00, 790],
-      [0.26, 2.95, 788],
+      [0.00, openS, 790],
+      [0.26, openS * 0.98, 788],
       [0.60, 1.25, 800],
       [1.00, finalS, finalFY]
     ];

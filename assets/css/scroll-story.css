@@ -44,7 +44,7 @@
   text-align: center;
   opacity: var(--brand-opacity, 0);
   pointer-events: none;
-  text-shadow: 0 1px 0 rgba(255, 253, 249, 0.6);
+  text-shadow: 0 0 22px rgba(250, 246, 239, 0.95), 0 0 64px rgba(250, 246, 239, 0.8);
 }
 :root[dir="rtl"] .pour__brand { letter-spacing: 0; }
 .pour__veil {
@@ -53,6 +53,7 @@
   background: radial-gradient(closest-side at 50% 28%, rgba(250, 246, 239, 0.92) 0%, rgba(250, 246, 239, 0.72) 42%, rgba(250, 246, 239, 0) 72%);
   opacity: var(--brand-opacity, 0);
   pointer-events: none;
+  display: none;
 }
 .pour__hint {
   position: absolute;
@@ -102,6 +103,7 @@
   background: radial-gradient(closest-side at 50% 28%, rgba(250, 246, 239, 0.92) 0%, rgba(250, 246, 239, 0.72) 42%, rgba(250, 246, 239, 0) 72%);
   opacity: var(--brand-opacity, 0);
   pointer-events: none;
+  display: none;
 }
 .pour__hint { display: none; }
   .pour__cam { will-change: auto; }
