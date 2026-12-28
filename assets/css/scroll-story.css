@@ -47,6 +47,7 @@
   text-shadow: 0 0 22px rgba(250, 246, 239, 0.95), 0 0 64px rgba(250, 246, 239, 0.8);
 }
 :root[dir="rtl"] .pour__brand { letter-spacing: 0; }
+#psSign { font-family: var(--serif); }
 .pour__veil {
   position: absolute;
   inset: 0;
