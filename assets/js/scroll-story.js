@@ -1,0 +1,146 @@
+/* Café Kef — séquence "café versé" pilotée par le scroll (vanilla, ~4 Ko)
+   Une seule scène SVG ; la progression p (0 → 1) est calculée depuis la position
+   de la section, puis appliquée aux transforms CSS et à quelques attributs SVG. */
+(function () {
+  "use strict";
+
+  var section = document.querySelector("[data-pour]");
+  if (!section) return;
+
+  var stage = section.querySelector(".pour__stage");
+  var cam = section.querySelector(".pour__cam");
+  var brand = section.querySelector(".pour__brand");
+  var hint = section.querySelector(".pour__hint");
+  var sign = document.getElementById("psSign");
+  var stream = document.getElementById("psStreamPath");
+  var liquid = document.getElementById("psLiquid");
+  var surface = document.getElementById("psSurface");
+  var shine = document.getElementById("psShine");
+  var steam = document.getElementById("psSteam");
+
+  /* nom affiché : une seule source de vérité par page (data-brand) */
+  var brandName = section.getAttribute("data-brand") || "";
+  if (brandName) {
+    if (brand) brand.textContent = brandName;
+    if (sign) sign.textContent = brandName;
+  }
+
+  var reduce = false;
+  try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+  var smooth = function (t) { return t * t * (3 - 2 * t); };
+  var mix = function (a, b, t) { return a + (b - a) * t; };
+  var range = function (p, a, b) { return smooth(clamp((p - a) / (b - a), 0, 1)); };
+
+  /* --- géométrie de la tasse (unités du viewBox) --- */
+  var SURFACE_EMPTY = 856;   /* niveau 0 */
+  var SURFACE_FULL = 768;    /* niveau plein */
+  var LIQUID_BOTTOM = 884;
+
+  var streamLen = 0;
+  if (stream && stream.getTotalLength) {
+    try { streamLen = stream.getTotalLength(); } catch (e) { streamLen = 0; }
+  }
+
+  var vw = 0, vh = 0, visibleW = 1, finalS = 0.8;
+  function measure() {
+    vw = stage.clientWidth || window.innerWidth;
+    vh = stage.clientHeight || window.innerHeight;
+    var svgScale = Math.max(vw / 1600, vh / 1200);   /* preserveAspectRatio="slice" */
+    visibleW = vw / svgScale;
+    finalS = visibleW / clamp(visibleW + 250, 900, 1450);
+  }
+
+  /* caméra : [progression, échelle, y du point visé] */
+  var KEYS = [
+    [0.00, 3.40, 815],
+    [0.26, 3.35, 812],
+    [0.60, 1.25, 790],
+    [1.00, 0.80, 560]
+  ];
+  var FOCUS_X = 600;
+
+  function cameraAt(p) {
+    var i = 0;
+    while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++;
+    var a = KEYS[i], b = KEYS[i + 1];
+    var t = smooth(clamp((p - a[0]) / (b[0] - a[0]), 0, 1));
+    var s = mix(a[1], b[1], t);
+    var fy = mix(a[2], b[2], t);
+    if (i === KEYS.length - 2) s = mix(a[1], finalS, t);   /* dernière étape : échelle calculée */
+    return { s: s, fy: fy };
+  }
+
+  function render(p) {
+    var camState = cameraAt(p);
+    var s = camState.s;
+    /* translate(tx,ty) scale(s) : le point visé (600, fy) reste au centre (800, 600) */
+    var tx = 800 - s * FOCUS_X;
+    var ty = 600 - s * camState.fy;
+    if (cam) cam.style.transform = "translate(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px) scale(" + s.toFixed(4) + ")";
+
+    /* filet de café : montée puis arrêt */
+    var pourT = range(p, 0.02, 0.13) * (1 - range(p, 0.44, 0.53));
+    if (stream && streamLen) {
+      stream.setAttribute("stroke-dasharray", streamLen.toFixed(1));
+      stream.setAttribute("stroke-dashoffset", (streamLen * (1 - pourT)).toFixed(1));
+      stream.style.opacity = pourT > 0.02 ? 1 : 0;
+    }
+
+    /* niveau dans la tasse */
+    var level = range(p, 0.05, 0.50);
+    var cy = mix(SURFACE_EMPTY, SURFACE_FULL, level);
+    if (liquid) {
+      liquid.setAttribute("y", cy.toFixed(1));
+      liquid.setAttribute("height", Math.max(0, LIQUID_BOTTOM - cy).toFixed(1));
+    }
+    if (surface) surface.setAttribute("cy", cy.toFixed(1));
+    if (shine) shine.setAttribute("cy", cy.toFixed(1));
+
+    /* nom de la marque : apparaît au recul, s'efface quand la devanture arrive */
+    var brandIn = range(p, 0.50, 0.66);
+    var brandOut = 1 - range(p, 0.74, 0.88);
+    section.style.setProperty("--brand-opacity", (brandIn * brandOut).toFixed(3));
+    section.style.setProperty("--brand-scale", mix(1.07, 1, brandIn).toFixed(3));
+
+    /* vapeur */
+    if (steam) steam.setAttribute("opacity", (0.5 * range(p, 0.52, 0.66)).toFixed(2));
+
+    /* indicateur de scroll */
+    section.style.setProperty("--hint-opacity", (1 - range(p, 0.01, 0.07)).toFixed(2));
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      var total = section.offsetHeight - window.innerHeight;
+      var p = total > 0 ? clamp(-section.getBoundingClientRect().top / total, 0, 1) : 0;
+      render(p);
+    });
+  }
+
+  measure();
+
+  if (reduce) {
+    /* état final statique : tasse pleine, devanture au loin */
+    render(1);
+    if (brand) brand.style.display = "none";
+    return;
+  }
+
+  render(0);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () {
+    measure();
+    onScroll();
+  });
+  window.addEventListener("orientationchange", function () {
+    measure();
+    onScroll();
+  });
+  onScroll();
+})();
