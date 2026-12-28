@@ -137,6 +137,11 @@
   if (reduce) {
     render(1);                       /* état final statique : tasse pleine, devanture au loin */
     if (brand) brand.style.display = "none";
+    /* la version statique ne doit pas laisser de hauteur de scroll inutile */
+    section.style.height = "auto";
+    section.style.minHeight = "0";
+    var hintEl = section.querySelector(".pour__hint");
+    if (hintEl) hintEl.style.display = "none";
     return;
   }
 
