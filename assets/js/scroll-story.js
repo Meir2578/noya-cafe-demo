@@ -72,8 +72,8 @@
     var fadeV = 1 - range(p, 0.54, 0.64);     /* la vidéo s'efface */
     var shopIn = range(p, 0.54, 0.65);        /* la devanture apparaît */
     var zoom = range(p, 0.54, 0.97);          /* recul de la caméra */
-    var brandIn = range(p, 0.74, 0.84);
-    var brandOut = 1 - range(p, 0.90, 0.97);
+    var brandIn = range(p, 0.80, 0.87);
+    var brandOut = 1 - range(p, 0.93, 0.965);
 
     if (fallback) {
       if (video && p > 0.03 && video.paused) { try { video.play(); } catch (e) {} }
