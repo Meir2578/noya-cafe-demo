@@ -68,9 +68,9 @@
     var pour = range(p, 0.06, 0.58);          /* le versement */
     var fadeV = 1 - range(p, 0.54, 0.64);     /* la vidéo s'efface */
     var shopIn = range(p, 0.54, 0.65);        /* la devanture apparaît */
-    var zoom = range(p, 0.54, 0.96);          /* recul de la caméra */
-    var brandIn = range(p, 0.66, 0.76);
-    var brandOut = 1 - range(p, 0.87, 0.95);
+    var zoom = range(p, 0.54, 0.97);          /* recul de la caméra */
+    var brandIn = range(p, 0.74, 0.84);
+    var brandOut = 1 - range(p, 0.90, 0.97);
 
     if (fallback) {
       if (video && p > 0.03 && video.paused) { try { video.play(); } catch (e) {} }
