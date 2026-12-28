@@ -39,7 +39,10 @@
   }
 
   if (video) {
-    video.addEventListener("loadedmetadata", function () { dur = video.duration || 0; });
+    video.addEventListener("loadedmetadata", function () {
+      dur = video.duration || 0;
+      render(progress());            /* la premiere image se cale des que la duree est connue */
+    });
     video.addEventListener("seeked", function () {
       if (!seekStart) return;
       var lat = now() - seekStart;
