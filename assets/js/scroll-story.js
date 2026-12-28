@@ -53,8 +53,8 @@
     finalS = clamp(Math.min(visibleW / targetW, (vh / svgScale) / 1150), 0.3, 1.4);
     finalFY = 136 + (0.2 * vh) / (finalS * svgScale);
     KEYS = [
-      [0.00, 3.40, 815],
-      [0.26, 3.35, 812],
+      [0.00, 3.00, 790],
+      [0.26, 2.95, 788],
       [0.60, 1.25, 800],
       [1.00, finalS, finalFY]
     ];
