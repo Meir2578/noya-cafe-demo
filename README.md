@@ -1,4 +1,4 @@
-# Café Lumi — site de démonstration
+# Café Kef — site de démonstration
 
 Site vitrine une page pour un petit commerce, en trois langues : français (par défaut), anglais et hébreu (RTL).
 
