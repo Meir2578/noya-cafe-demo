@@ -28,6 +28,7 @@
 
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  if (/[?&]static=1/.test(location.search)) reduce = true;   /* aperçu de la version sans animation */
 
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var smooth = function (t) { return t * t * (3 - 2 * t); };
