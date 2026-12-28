@@ -1,4 +1,4 @@
-/* Café Noya — feuille de styles unique (mobile-first, sans framework) */
+/* Café Lumi — feuille de styles unique (mobile-first, sans framework) */
 
 :root {
   --bg: #faf6ef;
@@ -27,7 +27,11 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + var(--demo-h, 0px));
+}
 
 body {
   margin: 0;
@@ -122,10 +126,37 @@ h2 { font-size: clamp(1.8rem, 4.2vw, 2.9rem); }
 
 :root[dir="rtl"] .icon-arrow { transform: scaleX(-1); }
 
+/* ---------- bandeau de démonstration ---------- */
+.demo-banner {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+  text-align: center;
+}
+:root[dir="rtl"] .demo-banner { letter-spacing: 0; font-size: 0.95rem; }
+.demo-banner__dot {
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
 /* ---------- en-tête ---------- */
 .site-header {
   position: sticky;
-  top: 0;
+  top: var(--demo-h, 0px);
   z-index: 60;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: saturate(1.4) blur(14px);
@@ -421,14 +452,30 @@ body.nav-open .burger span:nth-child(3) { transform: translateY(-5px) rotate(-45
 .hours-row.is-today .today-pill { display: inline-block; }
 
 /* ---------- avis ---------- */
-.rating-line {
+.sample-note {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem 0.7rem;
+  margin: 0 0 1.75rem;
   color: var(--muted);
-  font-size: 0.92rem;
-  margin-bottom: 1.75rem;
+  font-size: 0.9rem;
 }
+.sample-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border: 1px dashed var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+:root[dir="rtl"] .sample-tag { letter-spacing: 0; text-transform: none; font-size: 0.82rem; }
 .stars { display: inline-flex; gap: 2px; color: #b5711f; }
 .reviews {
   display: grid;
@@ -556,7 +603,7 @@ a.value:hover { color: var(--accent-ink); text-decoration: underline; }
 @media (max-width: 56rem) {
   .main-nav {
     position: fixed;
-    inset-block-start: var(--header-h);
+    inset-block-start: calc(var(--header-h) + var(--demo-h, 0px));
     inset-inline: 0;
     display: none;
     flex-direction: column;

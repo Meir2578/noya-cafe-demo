@@ -1,21 +1,31 @@
-/* Café Noya — interactions (vanilla, ~2 Ko) */
+/* Café Lumi — interactions (vanilla, ~2 Ko) */
 (function () {
   "use strict";
 
   var LANG = document.documentElement.lang;
   var PAGES = { fr: "index.html", en: "en.html", he: "he.html" };
 
+  /* --- hauteur du bandeau démo (cale l'en-tête collant dessous) --- */
+  var demoBanner = document.querySelector(".demo-banner");
+  function syncBannerHeight() {
+    var h = demoBanner ? demoBanner.offsetHeight : 0;
+    document.documentElement.style.setProperty("--demo-h", h + "px");
+  }
+  syncBannerHeight();
+  window.addEventListener("resize", syncBannerHeight);
+  window.addEventListener("load", syncBannerHeight);
+
   /* --- mémorise la langue choisie --- */
   var langLinks = document.querySelectorAll("[data-lang]");
   for (var i = 0; i < langLinks.length; i++) {
     langLinks[i].addEventListener("click", function () {
-      try { localStorage.setItem("noya-lang", this.getAttribute("data-lang")); } catch (e) {}
+      try { localStorage.setItem("lumi-lang", this.getAttribute("data-lang")); } catch (e) {}
     });
   }
 
   /* --- revient dans la langue mémorisée quand on arrive sur la racine --- */
   try {
-    var saved = localStorage.getItem("noya-lang");
+    var saved = localStorage.getItem("lumi-lang");
     var file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     if (saved && PAGES[saved] && saved !== LANG && file === "index.html") {
       location.replace(PAGES[saved]);
