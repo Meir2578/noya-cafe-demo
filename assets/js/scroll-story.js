@@ -92,7 +92,7 @@
   }
 
   function progress() {
-    var total = section.offsetHeight - window.innerHeight;
+    var total = section.offsetHeight - stage.offsetHeight;
     if (total <= 0) return 1;
     return clamp(-section.getBoundingClientRect().top / total, 0, 1);
   }

@@ -5,7 +5,9 @@
 
 .pour {
   --h: 380vh;
-  --stage-h: 100vh;
+  --sticky-h: calc(var(--demo-h, 0px) + var(--header-h));
+  --stage-h: calc(100vh - var(--sticky-h));
+  --stage-h: calc(100svh - var(--sticky-h));
   --video-o: 1;
   --video-s: 1.02;
   --shop-o: 0;
@@ -26,7 +28,7 @@
 
 .pour__stage {
   position: sticky;
-  top: 0;
+  top: var(--sticky-h);
   height: var(--stage-h);
   overflow: hidden;
   isolation: isolate;
