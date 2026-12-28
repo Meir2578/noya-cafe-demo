@@ -91,8 +91,8 @@
     var cy = mix(SURFACE_EMPTY, SURFACE_FULL, level);
     var hasCoffee = level > 0.004;
     if (liquid) {
-      liquid.setAttribute("y", cy.toFixed(1));
-      liquid.setAttribute("height", Math.max(0, LIQUID_BOTTOM - cy).toFixed(1));
+      liquid.setAttribute("y", hasCoffee ? cy.toFixed(1) : String(LIQUID_BOTTOM));
+      liquid.setAttribute("height", hasCoffee ? Math.max(0, LIQUID_BOTTOM - cy).toFixed(1) : "0");
     }
     if (surface) { surface.setAttribute("cy", cy.toFixed(1)); surface.style.opacity = hasCoffee ? 1 : 0; }
     if (shine) { shine.setAttribute("cy", cy.toFixed(1)); shine.style.opacity = hasCoffee ? 0.55 : 0; }
