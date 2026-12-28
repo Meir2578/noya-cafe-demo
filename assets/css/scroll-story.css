@@ -1,61 +1,129 @@
-/* Café Kef — séquence "café versé" pilotée par le scroll
-   Une seule scène SVG, une variable de progression (0 → 1) calculée en JS. */
+/* Café Kef — séquence "le café se verse" pilotée par le scroll.
+   Une vraie vidéo (versement, plan serré) se cale sur la progression du scroll,
+   puis la caméra recule jusqu'à la devanture photographiée. Une seule variable
+   de progression (0 → 1) alimente toutes les couches. */
 
 .pour {
+  --h: 380vh;
+  --stage-h: 100vh;
+  --video-o: 1;
+  --video-s: 1.02;
+  --shop-o: 0;
+  --shop-s: 2.45;
+  --shop-ox: 55%;
+  --shop-oy: 48%;
+  --brand-o: 0;
+  --brand-s: 1.08;
+  --glow-o: 0;
+  --scrim-o: 0;
+  --hint-o: 1;
+  --top-o: 1;
+  --bot-o: 0;
   position: relative;
-  height: 340vh;
+  height: var(--h);
   background: var(--bg);
 }
+
 .pour__stage {
   position: sticky;
   top: 0;
-  height: 100vh;
-  height: 100svh;
+  height: var(--stage-h);
   overflow: hidden;
   isolation: isolate;
-  background: radial-gradient(120% 90% at 50% 15%, #fdf7ec 0%, #f6ecdc 55%, #efe1cd 100%);
+  background: #17110c;
 }
-.pour__scene {
+
+/* les deux plans de la scène : le versement filmé, puis la devanture */
+.pour__layer {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+}
+
+.pour__video,
+.pour__shop {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
+  object-fit: cover;
+  backface-visibility: hidden;
 }
-/* la caméra : transformée en unités du viewBox (1200 × 1200) */
-.pour__cam {
-  transform-box: view-box;
-  transform-origin: 0 0;
-  will-change: transform;
+
+.pour__video {
+  object-position: 50% 50%;
+  transform: translateZ(0) scale(var(--video-s));
+  opacity: var(--video-o);
+  will-change: transform, opacity;
 }
+
+.pour__shop {
+  object-position: 50% 50%;
+  transform: translateZ(0) scale(var(--shop-s));
+  transform-origin: var(--shop-ox) var(--shop-oy);
+  opacity: var(--shop-o);
+  will-change: transform, opacity;
+}
+
+/* halo chaud qui accompagne le passage vidéo → photo */
+.pour__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(62% 58% at 54% 48%, rgba(255, 219, 168, 0.7) 0%, rgba(255, 198, 138, 0.26) 40%, rgba(255, 186, 122, 0) 74%);
+  opacity: var(--glow-o);
+}
+
+/* léger voile sombre derrière le nom, pour la lisibilité sur la photo */
+.pour__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(58% 44% at 50% 50%, rgba(20, 12, 7, 0.52) 0%, rgba(20, 12, 7, 0.26) 46%, rgba(20, 12, 7, 0) 76%);
+  opacity: var(--scrim-o);
+}
+
+/* raccords doux avec les sections voisines */
+.pour__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.pour__fade--top {
+  top: 0;
+  height: 14%;
+  background: linear-gradient(to bottom, var(--bg) 0%, rgba(250, 246, 239, 0.55) 38%, rgba(250, 246, 239, 0) 100%);
+  opacity: var(--top-o);
+}
+.pour__fade--bottom {
+  bottom: 0;
+  height: 16%;
+  background: linear-gradient(to top, var(--bg) 0%, rgba(250, 246, 239, 0.6) 40%, rgba(250, 246, 239, 0) 100%);
+  opacity: var(--bot-o);
+}
+
 .pour__brand {
   position: absolute;
   left: 50%;
-  top: 28%;
-  transform: translate(-50%, -50%) scale(var(--brand-scale, 1));
+  top: 50%;
   margin: 0;
+  transform: translate(-50%, -50%) scale(var(--brand-s));
   font-family: var(--serif);
   font-weight: 600;
-  font-size: clamp(2.4rem, 11vw, 7rem);
+  font-size: clamp(2.6rem, 12.5vw, 8.5rem);
   line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  letter-spacing: -0.025em;
+  color: #fff9f0;
   white-space: nowrap;
   text-align: center;
-  opacity: var(--brand-opacity, 0);
+  opacity: var(--brand-o);
+  text-shadow: 0 2px 16px rgba(26, 14, 7, 0.55), 0 10px 70px rgba(26, 14, 7, 0.5);
   pointer-events: none;
-  text-shadow: 0 0 22px rgba(250, 246, 239, 0.95), 0 0 64px rgba(250, 246, 239, 0.8);
 }
 :root[dir="rtl"] .pour__brand { letter-spacing: 0; }
-#psSign { font-family: var(--serif); }
-.pour__veil {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(closest-side at 50% 28%, rgba(250, 246, 239, 0.92) 0%, rgba(250, 246, 239, 0.72) 42%, rgba(250, 246, 239, 0) 72%);
-  opacity: var(--brand-opacity, 0);
-  pointer-events: none;
-  display: none;
-}
+
 .pour__hint {
   position: absolute;
   left: 50%;
@@ -65,17 +133,18 @@
   align-items: center;
   gap: 0.5rem;
   margin: 0;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(255, 249, 240, 0.34);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  color: var(--ink-soft);
+  background: rgba(24, 15, 9, 0.34);
+  color: #fff9f0;
   font-size: 0.82rem;
   letter-spacing: 0.02em;
-  opacity: var(--hint-opacity, 1);
+  opacity: var(--hint-o);
   pointer-events: none;
 }
 .pour__hint svg { display: block; }
+
 .pour__sr {
   position: absolute;
   width: 1px;
@@ -90,22 +159,47 @@
 }
 
 @media (max-width: 43.75rem) {
-  .pour { height: 300vh; }
-  .pour__brand { top: 30%; }
+  .pour { --h: 320vh; }
+  .pour__brand { font-size: clamp(2.4rem, 15vw, 4.6rem); }
 }
 
-/* mouvement réduit : état final statique, aucune animation, pas de hauteur de scroll en trop */
-@media (prefers-reduced-motion: reduce) {
-  .pour { height: auto; }
-  .pour__stage { position: relative; top: auto; }
-  .pour__brand, .pour__veil {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(closest-side at 50% 28%, rgba(250, 246, 239, 0.92) 0%, rgba(250, 246, 239, 0.72) 42%, rgba(250, 246, 239, 0) 72%);
-  opacity: var(--brand-opacity, 0);
-  pointer-events: none;
-  display: none;
+/* version statique : sans JS, ou avec prefers-reduced-motion */
+html:not(.js) .pour,
+.pour--static {
+  --h: auto;
+  --stage-h: min(72vh, 30rem);
+  --video-o: 0;
+  --shop-o: 1;
+  --shop-s: 1;
+  --brand-o: 1;
+  --brand-s: 1;
+  --glow-o: 0;
+  --scrim-o: 0.5;
+  --hint-o: 0;
+  --top-o: 0;
+  --bot-o: 0;
 }
-.pour__hint { display: none; }
-  .pour__cam { will-change: auto; }
+html:not(.js) .pour .pour__stage,
+.pour--static .pour__stage { position: relative; top: auto; }
+html:not(.js) .pour .pour__video,
+.pour--static .pour__video { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pour {
+    --h: auto;
+    --stage-h: min(72vh, 30rem);
+    --video-o: 0;
+    --shop-o: 1;
+    --shop-s: 1;
+    --brand-o: 1;
+    --brand-s: 1;
+    --glow-o: 0;
+    --scrim-o: 0.5;
+    --hint-o: 0;
+    --top-o: 0;
+    --bot-o: 0;
+  }
+  .pour__stage { position: relative; top: auto; }
+  .pour__video { display: none; }
+  .pour__video, .pour__shop { will-change: auto; }
 }

@@ -31,7 +31,8 @@
   <link rel="preload" href="assets/img/hero-1600.webp" as="image" media="(min-width: 701px)">
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/scroll-story.css?v=5">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/css/scroll-story.css?v=6">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Café Kef","description":"Café de quartier à Nahalat Shiva, Jérusalem : grains torréfiés sur place, pâtisseries maison, terrasse à l'ombre du figuier. Ouvert du dimanche au vendredi.","url":"https://meir2578.github.io/noya-cafe-demo/","image":"https://meir2578.github.io/noya-cafe-demo/assets/img/og-cover.jpg","telephone":"+972 2 555 0100","priceRange":"₪₪","servesCuisine":["Coffee","Pastries","Breakfast"],"address":{"@type":"PostalAddress","streetAddress":"42, rue Ha'Carmel, Nahalat Shiva, Jérusalem","addressLocality":"Jerusalem","addressCountry":"IL"},"geo":{"@type":"GeoCoordinates","latitude":"31.7806","longitude":"35.2192"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"07:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday"],"opens":"07:30","closes":"15:00"}]}</script>
 </head>
 <body>
@@ -73,117 +74,22 @@
       </p>
     </div>
   </section>
-  <section class="pour" id="sequence" data-pour data-brand="Café Kef" aria-labelledby="sequence-title">
-    <h2 class="pour__sr" id="sequence-title">Le café se verse, puis la caméra recule</h2>
+  <section class="pour" id="sequence" style="--shop-ox:56%;--shop-oy:42%" data-pour data-brand="Café Kef" aria-labelledby="sequence-title">
+    <h2 class="pour__sr" id="sequence-title">Le café se verse, puis la caméra recule jusqu'à la devanture</h2>
     <div class="pour__stage">
-      <svg class="pour__scene" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="psSky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fdf8ee"/><stop offset="1" stop-color="#f4e8d6"/>
-          </linearGradient>
-          <linearGradient id="psStream" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="760">
-            <stop offset="0" stop-color="#6b4126" stop-opacity="0"/>
-            <stop offset=".3" stop-color="#6f4527" stop-opacity=".95"/>
-            <stop offset="1" stop-color="#8a5a34" stop-opacity="1"/>
-          </linearGradient>
-          <radialGradient id="psVig" cx="50%" cy="42%" r="72%">
-            <stop offset="55%" stop-color="#3a2a1c" stop-opacity="0"/>
-            <stop offset="100%" stop-color="#3a2a1c" stop-opacity=".28"/>
-          </radialGradient>
-          <clipPath id="psCupIn"><path d="M500,742 C500,742 505,845 540,868 C565,884 635,884 660,868 C695,845 700,742 700,742 Z"/></clipPath>
-        </defs>
-        <rect x="0" y="0" width="1600" height="1200" fill="url(#psSky)"/>
-        <g class="pour__cam" id="psCam" transform="translate(200,0)">
-          <rect x="-3000" y="-3000" width="7000" height="7000" fill="#f6ecdc"/>
-          <rect x="-3000" y="905" width="7000" height="4000" fill="#e3d6c2"/>
-          <rect x="-3000" y="905" width="7000" height="14" fill="#d3c3ab"/>
-          <g stroke="#cbb9a0" stroke-width="2" opacity=".45">
-            <path d="M-400 990 H1500"/><path d="M-400 1080 H1500"/><path d="M-400 1170 H1500"/>
-            <path d="M-200 905 V1200"/><path d="M0 905 V1200"/><path d="M200 905 V1200"/><path d="M400 905 V1200"/><path d="M600 905 V1200"/><path d="M800 905 V1200"/><path d="M1000 905 V1200"/><path d="M1200 905 V1200"/><path d="M1400 905 V1200"/>
-          </g>
-          <g>
-            <rect x="-240" y="300" width="450" height="605" fill="#e6d7c1"/>
-            <rect x="-240" y="286" width="450" height="20" fill="#d9c8ae"/>
-            <rect x="-200" y="360" width="110" height="130" fill="#cdbda4"/>
-            <rect x="-60" y="360" width="110" height="130" fill="#cdbda4"/>
-            <rect x="-200" y="540" width="110" height="130" fill="#cdbda4"/>
-            <rect x="-60" y="540" width="110" height="130" fill="#cdbda4"/>
-            <rect x="990" y="340" width="450" height="565" fill="#e2d2bc"/>
-            <rect x="990" y="326" width="450" height="20" fill="#d4c2a8"/>
-            <rect x="1040" y="400" width="120" height="140" fill="#cbb9a0"/>
-            <rect x="1200" y="400" width="120" height="140" fill="#cbb9a0"/>
-            <rect x="1040" y="600" width="120" height="140" fill="#cbb9a0"/>
-            <rect x="1200" y="600" width="120" height="140" fill="#cbb9a0"/>
-          </g>
-          <g>
-            <rect x="200" y="150" width="800" height="755" fill="#efe3d2"/>
-            <rect x="190" y="136" width="820" height="22" fill="#d8c7ae"/>
-            <rect x="330" y="196" width="540" height="104" rx="6" fill="#241a14"/>
-            <text id="psSign" x="600" y="272" text-anchor="middle" fill="#f7e8cc" font-family="Fraunces, Georgia, serif" font-size="52" font-weight="600">Café Kef</text>
-            <g>
-              <rect x="285" y="330" width="630" height="58" fill="#f3e3d8"/>
-              <rect x="285" y="330" width="79" height="58" fill="#a8452a"/><rect x="443" y="330" width="79" height="58" fill="#a8452a"/><rect x="601" y="330" width="79" height="58" fill="#a8452a"/><rect x="759" y="330" width="79" height="58" fill="#a8452a"/><rect x="917" y="330" width="79" height="58" fill="#a8452a"/>
-              <circle cx="324" cy="388" r="39" fill="#a8452a"/><circle cx="403" cy="388" r="39" fill="#f3e3d8"/><circle cx="482" cy="388" r="39" fill="#a8452a"/><circle cx="561" cy="388" r="39" fill="#f3e3d8"/><circle cx="640" cy="388" r="39" fill="#a8452a"/><circle cx="719" cy="388" r="39" fill="#f3e3d8"/><circle cx="798" cy="388" r="39" fill="#a8452a"/><circle cx="877" cy="388" r="39" fill="#f3e3d8"/><circle cx="956" cy="388" r="39" fill="#a8452a"/>
-            </g>
-            <g>
-              <rect x="320" y="440" width="240" height="250" rx="4" fill="#3b2c22"/>
-              <rect x="320" y="440" width="240" height="250" rx="4" fill="none" stroke="#6b5442" stroke-width="9"/>
-              <path d="M440 440 V690 M320 565 H560" stroke="#6b5442" stroke-width="7"/>
-              <path d="M340 690 L400 440 M370 690 L430 440" stroke="#fff" stroke-width="12" opacity=".07"/>
-            </g>
-            <g>
-              <rect x="820" y="460" width="160" height="230" rx="4" fill="#3b2c22"/>
-              <rect x="820" y="460" width="160" height="230" rx="4" fill="none" stroke="#6b5442" stroke-width="9"/>
-              <path d="M820 575 H980" stroke="#6b5442" stroke-width="7"/>
-            </g>
-            <g>
-              <rect x="620" y="470" width="160" height="435" fill="#4a3323"/>
-              <rect x="620" y="470" width="160" height="435" fill="none" stroke="#6b5442" stroke-width="9"/>
-              <rect x="640" y="500" width="120" height="180" fill="#3b2c22"/>
-              <rect x="640" y="700" width="120" height="170" fill="#3b2c22"/>
-              <circle cx="758" cy="700" r="8" fill="#d9b98a"/>
-            </g>
-            <rect x="600" y="890" width="200" height="15" fill="#cfbea8"/>
-            <g>
-              <rect x="250" y="826" width="92" height="80" rx="4" fill="#b4643f"/>
-              <circle cx="272" cy="826" r="26" fill="#5f7a4a"/><circle cx="300" cy="812" r="30" fill="#6b8a53"/><circle cx="326" cy="828" r="24" fill="#5f7a4a"/>
-              <rect x="856" y="826" width="92" height="80" rx="4" fill="#b4643f"/>
-              <circle cx="878" cy="826" r="26" fill="#5f7a4a"/><circle cx="906" cy="812" r="30" fill="#6b8a53"/><circle cx="932" cy="828" r="24" fill="#5f7a4a"/>
-            </g>
-            <g>
-              <rect x="1030" y="560" width="11" height="345" fill="#3a3229"/>
-              <path d="M1035 560 C1035 520 1070 512 1090 512" stroke="#3a3229" stroke-width="9" fill="none"/>
-              <circle cx="1094" cy="516" r="24" fill="#f6d68a" opacity=".9"/>
-            </g>
-          </g>
-          <ellipse cx="600" cy="952" rx="330" ry="62" fill="#c8a37c"/>
-          <ellipse cx="600" cy="938" rx="330" ry="58" fill="#d3ad86"/>
-          <ellipse cx="600" cy="892" rx="172" ry="26" fill="#7a5a3a" opacity=".16"/>
-          <g id="psStreamGroup" style="opacity:0"><path id="psStreamPath" d="M566,552 C560,614 560,678 572,742" fill="none" stroke="url(#psStream)" stroke-width="13" stroke-linecap="round"/><path id="psStreamHi" d="M566,552 C560,614 560,678 572,742" fill="none" stroke="#a9703f" stroke-width="4" stroke-linecap="round" opacity=".55"/></g>
-          <g>
-            <ellipse cx="600" cy="884" rx="152" ry="26" fill="#f2e8da"/>
-            <ellipse cx="600" cy="880" rx="132" ry="20" fill="#e6d9c6"/>
-            <path d="M700,772 C758,774 760,832 702,838" fill="none" stroke="#fffdf9" stroke-width="26" stroke-linecap="round"/>
-            <path d="M700,772 C750,776 752,830 702,836" fill="none" stroke="#e9dcc9" stroke-width="7" stroke-linecap="round" opacity=".7"/>
-            <path d="M500,742 C500,742 505,845 540,868 C565,884 635,884 660,868 C695,845 700,742 700,742 Z" fill="#fffdf9"/>
-            <g clip-path="url(#psCupIn)">
-              <rect id="psLiquid" x="480" y="860" width="240" height="40" fill="#6d4527"/>
-              <ellipse id="psSurface" cx="600" cy="860" rx="86" ry="16" fill="#5c3a22"/>
-              <ellipse id="psShine" cx="572" cy="860" rx="34" ry="7" fill="#8a5f38" opacity=".55"/>
-            </g>
-            <ellipse cx="600" cy="742" rx="100" ry="22" fill="#fffdf9"/>
-            <ellipse cx="600" cy="743" rx="87" ry="16" fill="#a8927a"/><ellipse cx="600" cy="743" rx="74" ry="13" fill="#c9b69c"/>
-            <path d="M512,745 C520,800 528,838 556,860" fill="none" stroke="#e9dcc9" stroke-width="10" opacity=".55"/>
-          </g>
-          <g id="psSteam" opacity="0" stroke="#8a7460" stroke-width="6" stroke-linecap="round" fill="none">
-            <path d="M566,706 C556,684 578,668 568,646"/>
-            <path d="M600,700 C590,676 612,660 602,634"/>
-            <path d="M634,706 C624,686 646,670 636,650"/>
-          </g>
-        </g>
-        <rect x="0" y="0" width="1600" height="1200" fill="url(#psVig)" pointer-events="none"/>
-      </svg>
-      <div class="pour__veil" aria-hidden="true"></div>
+      <div class="pour__layer">
+        <video class="pour__video" id="psVideo" muted playsinline preload="auto" poster="assets/video/pour-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+          <source data-src="assets/video/pour.mp4" type="video/mp4">
+        </video>
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/img/devanture-fr-tall.webp">
+          <img class="pour__shop" id="psShop" src="assets/img/devanture-fr.webp" alt="La devanture du café Kef, rue Ha'Carmel à Jérusalem : façade en pierre, vitrine éclairée et tables sur le pavé" width="1429" height="804" decoding="async" loading="lazy">
+        </picture>
+      </div>
+      <div class="pour__glow" aria-hidden="true"></div>
+      <div class="pour__scrim" aria-hidden="true"></div>
+      <div class="pour__fade pour__fade--top" aria-hidden="true"></div>
+      <div class="pour__fade pour__fade--bottom" aria-hidden="true"></div>
       <p class="pour__brand" id="psBrand">Café Kef</p>
       <p class="pour__hint">Faites défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6"/></svg></p>
     </div>
@@ -370,6 +276,6 @@
     </div>
   </footer>
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/scroll-story.js?v=7" defer></script>
+  <script src="assets/js/scroll-story.js?v=8" defer></script>
 </body>
 </html>
