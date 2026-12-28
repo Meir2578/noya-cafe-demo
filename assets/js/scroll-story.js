@@ -81,7 +81,7 @@
     set("--video-o", fadeV.toFixed(3));
     set("--video-s", mix(1.02, 1.09, pour).toFixed(4));
     set("--shop-o", shopIn.toFixed(3));
-    set("--shop-s", mix(2.45, 1, zoom).toFixed(4));
+    set("--shop-s", mix(2.6, 1, zoom).toFixed(4));
     set("--brand-o", (brandIn * brandOut).toFixed(3));
     set("--brand-s", mix(1.08, 1, brandIn).toFixed(3));
     set("--scrim-o", (brandIn * brandOut * 0.9).toFixed(3));

@@ -1,7 +1,8 @@
 /* Café Kef — séquence "le café se verse" pilotée par le scroll.
-   Une vraie vidéo (versement, plan serré) se cale sur la progression du scroll,
-   puis la caméra recule jusqu'à la devanture photographiée. Une seule variable
-   de progression (0 → 1) alimente toutes les couches. */
+   Une vraie vidéo (versement, plan large : tasse en bas, carafe qui verse depuis
+   le haut) se cale sur la progression du scroll, puis la caméra recule jusqu'à la
+   rue et la devanture. Une seule variable de progression (0 → 1) alimente toutes
+   les couches. */
 
 .pour {
   --h: 380vh;
@@ -11,9 +12,9 @@
   --video-o: 1;
   --video-s: 1.02;
   --shop-o: 0;
-  --shop-s: 2.45;
-  --shop-ox: 55%;
-  --shop-oy: 48%;
+  --shop-s: 2.6;
+  --shop-ox: 72%;
+  --shop-oy: 30%;
   --brand-o: 0;
   --brand-s: 1.08;
   --glow-o: 0;

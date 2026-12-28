@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="assets/css/scroll-story.css?v=7">
+  <link rel="stylesheet" href="assets/css/scroll-story.css?v=8">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Café Kef","description":"Neighbourhood café in Nahalat Shiva, Jerusalem: beans roasted in-house, pastries from our own oven, a terrace under the fig tree. Open Sunday to Friday.","url":"https://meir2578.github.io/noya-cafe-demo/en.html","image":"https://meir2578.github.io/noya-cafe-demo/assets/img/og-cover.jpg","telephone":"+972 2 555 0100","priceRange":"₪₪","servesCuisine":["Coffee","Pastries","Breakfast"],"address":{"@type":"PostalAddress","streetAddress":"42 Ha'Carmel Street, Nahalat Shiva, Jerusalem","addressLocality":"Jerusalem","addressCountry":"IL"},"geo":{"@type":"GeoCoordinates","latitude":"31.7806","longitude":"35.2192"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"07:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday"],"opens":"07:30","closes":"15:00"}]}</script>
 </head>
 <body>
@@ -74,16 +74,16 @@
       </p>
     </div>
   </section>
-  <section class="pour" id="sequence" style="--shop-ox:56%;--shop-oy:42%" data-pour data-brand="Café Kef" aria-labelledby="sequence-title">
+  <section class="pour" id="sequence" style="--shop-ox:72%;--shop-oy:30%" data-pour data-brand="Café Kef" aria-labelledby="sequence-title">
     <h2 class="pour__sr" id="sequence-title">The coffee pours, then the camera pulls back to the storefront</h2>
     <div class="pour__stage">
       <div class="pour__layer">
-        <video class="pour__video" id="psVideo" muted playsinline preload="auto" poster="assets/video/pour-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture>
-          <source data-src="assets/video/pour.mp4" type="video/mp4">
+        <video class="pour__video" id="psVideo" muted playsinline preload="auto" poster="assets/video/pour-v2-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+          <source data-src="assets/video/pour-v2.mp4" type="video/mp4">
         </video>
         <picture>
-          <source media="(max-width: 700px)" srcset="assets/img/devanture-fr-tall.webp">
-          <img class="pour__shop" id="psShop" src="assets/img/devanture-fr.webp" alt="The Café Kef storefront on Ha'Carmel street in Jerusalem: stone facade, lit window and pavement tables" width="1429" height="804" decoding="async" loading="lazy">
+          <source media="(max-width: 700px)" srcset="assets/img/scene-fr-tall.webp">
+          <img class="pour__shop" id="psShop" src="assets/img/scene-fr.webp" alt="Ha'Carmel street in Jerusalem: the Café Kef stone storefront, its lit window, pavement tables and a car driving up the lane" width="1672" height="941" decoding="async" loading="lazy">
         </picture>
       </div>
       <div class="pour__glow" aria-hidden="true"></div>
@@ -276,6 +276,6 @@
     </div>
   </footer>
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/scroll-story.js?v=9" defer></script>
+  <script src="assets/js/scroll-story.js?v=10" defer></script>
 </body>
 </html>
